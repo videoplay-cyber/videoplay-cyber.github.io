@@ -53,7 +53,18 @@ header{padding:8px 5%;background:#FFFDF8;border-bottom:1px solid #E3D8C9}
 .details{padding:13px}
 .details h3{font-size:17px;line-height:1.35;margin:0 0 15px;min-height:45px;color:#D96B0B}
 .meta{display:flex;justify-content:space-between;align-items:center;color:#75685B;font-size:13px;gap:5px}
-.duration{background:#30251D;padding:8px 10px;border-radius:8px;color:white}
+.duration{
+  position:absolute;
+  bottom:7px;
+  right:7px;
+  background:rgba(0,0,0,.85);
+  padding:4px 7px;
+  border-radius:5px;
+  color:white;
+  font-size:11px;
+  font-weight:bold;
+  z-index:3;
+}
 
 /* PAGINATION */
 .pagination{display:flex;justify-content:center;align-items:center;gap:10px;margin:30px 0;flex-wrap:wrap}
@@ -78,7 +89,6 @@ header{padding:1px 18px}
 .details{padding:11px}
 .details h3{font-size:15px;min-height:42px}
 .meta{font-size:11px}
-.duration{padding:7px}
 }
 </style>
 </head>
@@ -132,26 +142,26 @@ const PER_PAGE=9;
 
 /* 2. VIDEO DATABASE */
 const videos=[
-{title:"Msbreewc Nekat Main di Kedai Chinese Food",id:"aeDu6uAsPGlGn",date:20,image:"https://i.ibb.co.com/xqyJYYJ3/IMG-20261126-142431.jpg"},
-{title:"Kirim Pap Buat Ayang",id:"m4jKH7hKGTzyO",date:19,image:"https://i.ibb.co.com/BKzD4r4W/IMG-20261126-142234.jpg"},
-{title:"Ibu Tiri yang Baik Hati",id:"fmJTM5kZ45rHh",date:18,image:"https://i.ibb.co.com/nqv0Y3xb/IMG-20261126-142144.jpg"},
-{title:"BTS Indo Kelas Bintang",id:"GhPVkMoSTK4rB",date:17,image:"https://i.ibb.co.com/sXL9v1B/Screenshot-2026-11-26-13-28-59-575-com-twitter-android-edit.jpg"},
-{title:"Kata Temenku Istriku Jauh Lebih Nikmat",id:"uFVMPfiollFpT",date:16,image:"https://i.ibb.co.com/j93z8KFt/Screenshot-2026-11-26-13-28-38-429-com-twitter-android.jpg"},
-{title:"SMA Viral Pamer M3m3k",id:"lq1eEQhLGVYWE",date:15,image:"https://i.ibb.co.com/5gJY0MDP/Screenshot-2026-11-26-13-26-47-443-com-twitter-android-edit.jpg"},
-{title:"Diajak Atasan ke Hotel",id:"3S6DLCJwmEEL7",date:14,image:"https://i.ibb.co.com/TDFdjN8z/Screenshot-2026-11-26-13-12-45-009-com-twitter-android-edit.jpg"},
-{title:"Trio Lesbi Siskaeee,  Dhea,  Msbreewc",id:"WK2dbCxXOVuz9",date:13,image:"https://i.ibb.co.com/9my5XkHp/Screenshot-2026-11-26-13-05-51-374-com-twitter-android-edit.jpg"},
-{title:"Tante Sarah Ardhelia Goyang Bar - Bar",id:"KUMe2UJ2b3uG6",date:12,image:"https://i.ibb.co.com/pvZ0GTzq/Screenshot-2026-11-26-13-02-49-536-com-twitter-android-edit.jpg"},
-{title:"Selebgram yg Dulu Sempat Viral",id:"aT9mL0aHlfgoI",date:11,image:"https://i.ibb.co.com/nNxvNSy0/Screenshot-2026-11-26-12-52-04-357-com-twitter-android.jpg"},
-{title:"Ngewe Istri Teman yg Kesepian",id:"MpsO6feY3ZeSk",date:10,image:"https://i.ibb.co.com/j9N0Zrq9/Screenshot-2026-11-26-12-48-17-691-com-twitter-android.jpg"},
-{title:"Beruntung Banget Driver Ojol Satu Ini",id:"fFGXKiC1C6tkz",date:9,image:"https://i.ibb.co.com/845wjd1G/Screenshot-2026-11-26-12-12-21-266-com-twitter-android.jpg"},
-{title:"Kecanduan Sama Otong Kang Ojol Ijo",id:"xj5XjRHFvycTu",date:8,image:"https://i.ibb.co.com/hxNtFY2y/Screenshot-2026-11-26-12-08-59-100-com-twitter-android-edit.jpg"},
-{title:"Tante Kimaya dan Brondongnya",id:"gMPIhVfr5IWFG",date:7,image:"https://i.ibb.co.com/SwBpwKSN/HUXJAplbk-AABqfv.jpg"},
-{title:"Gebrakan Baru Trio Lesbi Siskaeee,  Dhea,  dan Meli3gp",id:"78qHN74TORpk0",date:6,image:"https://i.ibb.co.com/b5bY2XsZ/Screenshot-2026-11-26-09-57-00-364-com-twitter-android-edit.jpg"},
-{title:"Katanya cari sensasi. Ngent*t Sama Pacar di Ruang Tamu",id:"bgKwR4x6PpaAb",date:5,image:"https://i.ibb.co.com/mCjCg88R/HW8g4b3b-AAAEIGo.jpg"},
-{title:"Live Bareng Tante Shasa",id:"C68FslTDFK23H",date:4,image:"https://i.ibb.co.com/d0zFYnXV/HXa-SACQa-QAA97pt.jpg"},
-{title:"Abang Kurir Sampe Melongo Lihat Ada yang Melorot",id:"o5Pk1dMmKMVkT",date:3,image:"https://i.ibb.co.com/7xS2wc9H/Screenshot-2026-11-26-08-53-11-037-com-twitter-android-edit.jpg"},
-{title:"Duet Maut Msbreewc dan Dhea Ayu",id:"gflUAa8l8B41Z",date:2,image:"https://i.ibb.co.com/knsXB4j/Screenshot-2026-11-25-16-47-51-887-com-twitter-android-edit.jpg"},
-{title:"Ceweknya Lincah Banget. Cowoknya Sampe Merem Melek",id:"BLkmTuMZqdKbB",date:1,image:"https://i.ibb.co.com/CpsBnpC9/Screenshot-2026-11-25-17-23-51-875-com-twitter-android-edit.jpg"}
+{title:"Selingkuh Dengan Teman Kantor",id:"3DRqEYEJj0HS0",date:20,image:"https://m996yefd.s1q2105.com/thumbnail/2ZeV5CXhsC/3DRqEYEJj0HS0.jpg",duration:"01:59:11"},
+{title:"Jarang Dibelai - Meguri",id:"rt4BL6vh4Bvwf",date:19,image:"https://m996yefd.s1q2105.com/thumbnail/pQbjuuvqSn/rt4BL6vh4Bvwf.jpg",duration:"02:27:55"},
+{title:"Genjot Sekretaris Montok",id:"cnXrmHKql0b2S",date:18,image:"https://m996yefd.s1q2105.com/thumbnail/eqK7SDawZl/cnXrmHKql0b2S.jpg",duration:"01:52:06"},
+{title:"Binor Kutu Buku Pembaca Novel",id:"w8m04KoYo82ZS",date:17,image:"https://m996yefd.s1q2105.com/thumbnail/XBvEjrMAL0/w8m04KoYo82ZS.jpg",duration:"01:33:28"},
+{title:"Ibu Jadi Sange Ketika Lihat Rudal Anak Sendiri",id:"ATkqLpVkuOPE4",date:16,image:"https://m996yefd.s1q2105.com/thumbnail/pQJ1xScd3O/ATkqLpVkuOPE4.jpg",duration:"02:05:02"},
+{title:"Guru Les Binal - Nao Jinguuji",id:"FplqgVArVk3Dn",date:15,image:"https://m996yefd.s1q2105.com/thumbnail/FolyHoUAhN/FplqgVArVk3Dn.jpg",duration:"01:51:25"},
+{title:"Seorang Guru Piano yang Cantik - Mitomiya Asuka",id:"rrmaDb7bUc1bx",date:14,image:"https://m996yefd.s1q2105.com/thumbnail/zNYExzUXZM/rrmaDb7bUc1bx.jpg",duration:"01:34:00"},
+{title:"Teman Masa Kecilku - Ryo Ayumi",id:"7vhElI2xJAxHQ",date:13,image:"https://m996yefd.s1q2105.com/thumbnail/2bMc5XQHia/7vhElI2xJAxHQ.jpg",duration:"02:02:14"},
+{title:"Tetangga yang Rindu Belaian - Hikari Kisaki",id:"2Z5buLfwx4usJ",date:12,image:"https://m996yefd.s1q2105.com/thumbnail/TGw7UMNPme/2Z5buLfwx4usJ.jpg",duration:"01:31:55"},
+{title:"Berawal Dari Ngonten Berakhir Ngewe",id:"snd7Nru8UZCTC",date:11,image:"https://m996yefd.s1q2105.com/thumbnail/qgUJfg9rYu/snd7Nru8UZCTC.jpg",duration:"02:37"},
+{title:"Bu Ojol Multitalent",id:"qtPUfXx7jt6il",date:10,image:"https://m996yefd.s1q2105.com/thumbnail/mZhLe9K4Tg/qtPUfXx7jt6il.jpg",duration:"08:57"},
+{title:"Ceweknya Sampai Terkencing - Kencing",id:"YiwtFrzK43ibq",date:9,image:"https://m996yefd.s1q2105.com/thumbnail/4RetQPjin7/YiwtFrzK43ibq.jpg",duration:"08:57"},
+{title:"Dhea Ayu x Gattouz0",id:"KFrX6PAdmoR8R",date:8,image:"https://m996yefd.s1q2105.com/thumbnail/Cyz5pDoANX/KFrX6PAdmoR8R.jpg",duration:"20:37"},
+{title:"Karaoke Dulu Mumpung Libur",id:"CBoWv3swm6Wdv",date:7,image:"https://m996yefd.s1q2105.com/thumbnail/LeQ1xIoK7t/CBoWv3swm6Wdv.jpg",duration:"08:57"},
+{title:"Liar Juga Ceweknya",id:"52itRyI8xZ3Lo",date:6,image:"https://m996yefd.s1q2105.com/thumbnail/B6r4nt6j56/52itRyI8xZ3Lo.jpg",duration:"06:50"},
+{title:"Masih Ori. Pantes Nangis",id:"mVGYsh0LSDfLn",date:5,image:"https://m996yefd.s1q2105.com/thumbnail/FBLhOkGdI4/mVGYsh0LSDfLn.jpg",duration:"02:19"},
+{title:"Ngintip Cewek Cantik di WC Umum",id:"clk00jRtmos5O",date:4,image:"https://m996yefd.s1q2105.com/thumbnail/Veo1YkQdzW/clk00jRtmos5O.jpg",duration:"01:17"},
+{title:"Selebgram Indo Main Sama 2 Bule",id:"fjAYM2lsRgBtH",date:3,image:"https://m996yefd.s1q2105.com/thumbnail/T05JA6DZv2/fjAYM2lsRgBtH.jpg",duration:"06:58"},
+{title:"Siskaeee WOT Ganas Banget",id:"C5Phxo2rdq2JT",date:2,image:"https://m996yefd.s1q2105.com/thumbnail/JJKK5eAL7D/C5Phxo2rdq2JT.jpg",duration:"01:40"},
+{title:"Udah Dandan Malah Gak Jadi Berangkat Kondangan",id:"tc2EpEgiPlpHm",date:1,image:"https://m996yefd.s1q2105.com/thumbnail/4oYbxQ2fBN/tc2EpEgiPlpHm.jpg",duration:"06:24"}
 ];
 
 /* 3. ELEMENT DAN STATUS */
@@ -220,15 +230,15 @@ const card=document.createElement("div");
 card.className="card";
 card.innerHTML=`
 <div class="thumb">
-<img src="${video.image}" alt="${video.title}" loading="lazy">
-<div class="play-icon">▶</div>
+  <img src="${video.image}" alt="${video.title}" loading="lazy">
+  <div class="play-icon">▶</div>
+  <div class="duration">${video.duration || ""}</div>
 </div>
 <div class="details">
-<h3></h3>
-<div class="meta">
-<span>StreamVerse</span>
-<span class="duration"></span>
-</div>
+  <h3></h3>
+  <div class="meta">
+    <span>StreamVerse</span>
+  </div>
 </div>
 `;
 card.querySelector("h3").textContent=video.title;
